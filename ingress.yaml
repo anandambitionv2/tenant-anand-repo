@@ -4,15 +4,14 @@ metadata:
   name: my-app-ingress
   namespace: team-anand-1st-dev
 spec:
-  ingressClassName: nginx          # Matches the IngressClass created by nginx-ingress
+  ingressClassName: nginx
   rules:
-    # - host: https://example.com      # Replace with your DNS name (or remove '- host:' for IP-based testing)
-      http:
+    - http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: team-anand-svc   # Must match the Service name in team-anand-1st-dev
+                name: team-anand-svc
                 port:
-                  number: 80       # Must match the Service's target port
+                  number: 80
